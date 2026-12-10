@@ -1,1 +1,0 @@
-# Laboratory_Work_-6_Cplusplus
