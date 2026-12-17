@@ -1,56 +1,58 @@
-#ifndef STACK_H
-#define STACK_H
+#ifndef STACK_H_
+#define STACK_H_
 
-#include <cstddef>
 #include <iostream>
 #include <stdexcept>
 #include <vector>
 
-/// <summary>Шаблонный класс стека (LIFO).</summary>
+/// <summary>Шаблонный стек (последним вошёл — первым вышел).</summary>
 template <typename T>
 class Stack {
  private:
-  std::vector<T> data;
+  std::vector<T> data_;
 
  public:
   /// <summary>Конструктор по умолчанию.</summary>
   Stack() = default;
 
-  /// <summary>Добавляет элемент на вершину стека.</summary>
-  void push(const T& x) { data.push_back(x); }
+  /// <summary>Добавляет элемент наверх стека.</summary>
+  void push(const T& value) {
+    data_.push_back(value);
+  }
 
-  /// <summary>Удаляет верхний элемент; при пустом стеке выбрасывает std::out_of_range.</summary>
+  /// <summary>Удаляет верхний элемент.</summary>
   void pop() {
-    if (data.empty()) {
-      throw std::out_of_range("Стек пуст: pop() невозможен");
+    if (data_.empty()) {
+      throw std::out_of_range("Стек пуст");
     }
-    data.pop_back();
+    data_.pop_back();
   }
 
-  /// <summary>Возвращает верхний элемент; при пустом стеке выбрасывает std::out_of_range.</summary>
+  /// <summary>Возвращает верхний элемент.</summary>
   const T& top() const {
-    if (data.empty()) {
-      throw std::out_of_range("Стек пуст: top() невозможен");
+    if (data_.empty()) {
+      throw std::out_of_range("Стек пуст");
     }
-    return data.back();
+    return data_.back();
   }
 
-  /// <summary>Возвращает количество элементов в стеке.</summary>
-  std::size_t size() const { return data.size(); }
+  /// <summary>Возвращает размер стека.</summary>
+  size_t size() const {
+    return data_.size();
+  }
 
   /// <summary>Проверяет, пуст ли стек.</summary>
-  bool empty() const { return data.empty(); }
+  bool empty() const {
+    return data_.empty();
+  }
 
-  /// <summary>Выводит элементы стека в порядке хранения.</summary>
+  /// <summary>Выводит все элементы стека.</summary>
   void print() const {
-    for (std::size_t i = 0; i < data.size(); ++i) {
-      std::cout << data[i];
-      if (i + 1 < data.size()) {
-        std::cout << " ";
-      }
+    for (size_t i = 0; i < data_.size(); ++i) {
+      std::cout << data_[i] << " ";
     }
     std::cout << "\n";
   }
 };
 
-#endif
+#endif  // STACK_H_

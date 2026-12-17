@@ -1,36 +1,36 @@
-#ifndef RECORD_H
-#define RECORD_H
+#ifndef RECORD_H_
+#define RECORD_H_
 
-#include <ostream>
+#include <iostream>
 #include <string>
 
-/// <summary>Класс записи с id и именем; сравнение и равенство идут по id.</summary>
+/// <summary>Класс записи (id и имя). Сравнение идёт по id.</summary>
 class Record {
  private:
-  int id;
-  std::string name;
+  int id_;
+  std::string name_;
 
  public:
-  /// <summary>Конструктор записи по умолчанию и с параметрами.</summary>
-  Record(int recordId = 0, const std::string& recordName = "");
+  /// <summary>Конструктор записи.</summary>
+  Record(int id = 0, const std::string& name = "");
 
-  /// <summary>Возвращает id записи.</summary>
+  /// <summary>Возвращает id.</summary>
   int getId() const;
 
-  /// <summary>Возвращает имя записи.</summary>
+  /// <summary>Возвращает имя.</summary>
   std::string getName() const;
 
-  /// <summary>Сравнение записей на равенство по id.</summary>
+  /// <summary>Проверка на равенство по id.</summary>
   bool operator==(const Record& other) const;
 
-  /// <summary>Сравнение записей «меньше» по id.</summary>
+  /// <summary>Сравнение «меньше» по id.</summary>
   bool operator<(const Record& other) const;
 
-  /// <summary>Сравнение записей «больше» по id.</summary>
+  /// <summary>Сравнение «больше» по id.</summary>
   bool operator>(const Record& other) const;
 };
 
-/// <summary>Вывод записи в поток.</summary>
+/// <summary>Вывод записи в консоль.</summary>
 std::ostream& operator<<(std::ostream& os, const Record& r);
 
-#endif
+#endif  // RECORD_H_

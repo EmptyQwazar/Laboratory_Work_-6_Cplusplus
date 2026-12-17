@@ -1,3 +1,6 @@
+#define NOGDI
+#include <windows.h>
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -10,38 +13,38 @@
 #include "shape.h"
 #include "stack.h"
 
-int readInt(const std::string& prompt) {
+int ReadInt(const std::string& text) {
   int x;
-  std::cout << prompt;
+  std::cout << text;
   while (!(std::cin >> x)) {
-    std::cout << "Ошибка! Введите целое число: ";
+    std::cout << "Ошибка, введите целое число: ";
     std::cin.clear();
     std::cin.ignore(10000, '\n');
   }
   return x;
 }
 
-double readPositiveDouble(const std::string& prompt) {
+double ReadPositiveDouble(const std::string& text) {
   double x;
-  std::cout << prompt;
+  std::cout << text;
   while (!(std::cin >> x) || x <= 0) {
-    std::cout << "Ошибка! Введите положительное число: ";
+    std::cout << "Ошибка, введите число больше 0: ";
     std::cin.clear();
     std::cin.ignore(10000, '\n');
   }
   return x;
 }
 
-void demoTask1And2() {
-  std::cout << "\n--- Задание 1: по одному объекту каждого класса ---\n";
-  Circle c1("Круг 1", 2.0);
-  Rectangle r1("Прямоугольник 1", 3.0, 4.0);
-  RightTriangle t1("Треугольник 1", 3.0, 4.0);
-  c1.print();
-  r1.print();
-  t1.print();
+void RunTask1And2() {
+  std::cout << "\n=== Задание 1: отдельные фигуры ===\n";
+  Circle c("Круг 1", 2.0);
+  Rectangle r("Прямоугольник 1", 3.0, 4.0);
+  RightTriangle t("Треугольник 1", 3.0, 4.0);
+  c.print();
+  r.print();
+  t.print();
 
-  std::cout << "\n--- Задание 2: полиморфная коллекция (6 объектов) ---\n";
+  std::cout << "\n=== Задание 2: список из 6 фигур ===\n";
   std::vector<Shape*> shapes = {
       new Circle("Круг А", 5.0),
       new Circle("Круг Б", 1.5),
@@ -58,114 +61,117 @@ void demoTask1And2() {
   }
   shapes.clear();
 
-  std::cout << "\n--- Проверка пустой коллекции ---\n";
+  std::cout << "\n=== Проверка пустого списка ===\n";
   processShapes(shapes);
 
-  std::cout << "\n--- Ввод круга с клавиатуры ---\n";
+  std::cout << "\n=== Свой круг ===\n";
   std::string name;
-  std::cout << "Введите название: ";
+  std::cout << "Название круга: ";
   std::cin >> name;
-  double rad = readPositiveDouble("Введите радиус: ");
-  Circle userCircle(name, rad);
-  userCircle.print();
+  double rad = ReadPositiveDouble("Радиус: ");
+  Circle user_circle(name, rad);
+  user_circle.print();
 }
 
-void demoTask3() {
-  std::cout << "\n--- Задание 3: функция maximum<T> ---\n";
-  std::vector<int> vi = {3, 15, 7, 15, 1};
-  std::vector<double> vd = {2.5, 9.1, 4.0, 9.1};
-  std::vector<std::string> vs = {"apple", "pear", "banana", "pear"};
+void RunTask3() {
+  std::cout << "\n=== Задание 3: maximum<T> ===\n";
+  std::vector<int> nums = {3, 15, 7, 15, 1};
+  std::vector<double> floats = {2.5, 9.1, 4.0, 9.1};
+  std::vector<std::string> words = {"apple", "pear", "banana", "pear"};
 
-  std::cout << "max int: " << maximum(vi) << "\n";
-  std::cout << "max double: " << maximum(vd) << "\n";
-  std::cout << "max string: " << maximum(vs) << "\n";
+  std::cout << "Максимум (int): " << maximum(nums) << "\n";
+  std::cout << "Максимум (double): " << maximum(floats) << "\n";
+  std::cout << "Максимум (string): " << maximum(words) << "\n";
 
-  std::vector<int> single = {42};
-  std::cout << "max single int: " << maximum(single) << "\n";
+  std::vector<int> one = {42};
+  std::cout << "Один элемент: " << maximum(one) << "\n";
 
-  std::vector<int> emptyVec;
+  std::vector<int> empty_vec;
   try {
-    maximum(emptyVec);
+    maximum(empty_vec);
   } catch (const std::invalid_argument& e) {
-    std::cout << "Пустой вектор (ожидаемо): " << e.what() << "\n";
+    std::cout << "Пустой вектор -> " << e.what() << "\n";
   }
 }
 
-void demoTask4() {
-  std::cout << "\n--- Задание 4: шаблонный класс Stack<T> ---\n";
+void RunTask4() {
+  std::cout << "\n=== Задание 4: Stack<T> ===\n";
 
-  Stack<int> si;
-  for (int x : {10, 20, 30, 20, 40}) {
-    si.push(x);
-  }
-  std::cout << "Stack<int> (size=" << si.size() << "): ";
-  si.print();
-  std::cout << "top(): " << si.top() << "\n";
-  si.pop();
-  std::cout << "После pop(): ";
-  si.print();
+  Stack<int> s_int;
+  s_int.push(10);
+  s_int.push(20);
+  s_int.push(30);
+  s_int.push(20);
+  s_int.push(40);
+  std::cout << "Stack<int> (размер " << s_int.size() << "): ";
+  s_int.print();
+  std::cout << "Верхний элемент: " << s_int.top() << "\n";
+  s_int.pop();
+  std::cout << "После удаления: ";
+  s_int.print();
 
-  Stack<std::string> ss;
-  for (const std::string& s : {"one", "two", "three", "two", "four"}) {
-    ss.push(s);
-  }
+  Stack<std::string> s_str;
+  s_str.push("one");
+  s_str.push("two");
+  s_str.push("three");
+  s_str.push("two");
+  s_str.push("four");
   std::cout << "Stack<string>: ";
-  ss.print();
-  ss.pop();
-  std::cout << "После pop() top(): " << ss.top() << "\n";
+  s_str.print();
+  s_str.pop();
+  std::cout << "Новый верхний элемент: " << s_str.top() << "\n";
 
-  Stack<Record> sr;
-  sr.push(Record(1, "Ivan"));
-  sr.push(Record(2, "Petr"));
-  sr.push(Record(3, "Anna"));
-  sr.push(Record(2, "PetrClone"));
-  sr.push(Record(5, "Olga"));
+  Stack<Record> s_rec;
+  s_rec.push(Record(1, "Ivan"));
+  s_rec.push(Record(2, "Petr"));
+  s_rec.push(Record(3, "Anna"));
+  s_rec.push(Record(2, "Petr2"));
+  s_rec.push(Record(5, "Olga"));
   std::cout << "Stack<Record>: ";
-  sr.print();
-  std::cout << "Равенство {2, Ivan} и {2, PetrClone} по id: "
-            << (Record(2, "Ivan") == Record(2, "PetrClone") ? "true" : "false")
-            << "\n";
+  s_rec.print();
 
-  while (!sr.empty()) {
-    sr.pop();
+  Record a(2, "Ivan");
+  Record b(2, "Petr2");
+  std::cout << "Сравнение по id ([2: Ivan] == [2: Petr2]): "
+            << (a == b ? "равны" : "не равны") << "\n";
+
+  while (!s_rec.empty()) {
+    s_rec.pop();
   }
   try {
-    sr.pop();
+    s_rec.pop();
   } catch (const std::out_of_range& e) {
-    std::cout << "pop() на пустом стеке (ожидаемо): " << e.what() << "\n";
+    std::cout << "Удаление из пустого стека -> " << e.what() << "\n";
   }
 }
 
 int main() {
-  setlocale(LC_ALL, "Russian");
+  SetConsoleCP(65001);
+  SetConsoleOutputCP(65001);
 
   while (true) {
-    std::cout << "\n=== ЛР №6 (Вариант 1) ===\n"
-              << "1. Задания 1 и 2 (Shape, наследование, полиморфизм)\n"
-              << "2. Задание 3 (maximum<T>)\n"
-              << "3. Задание 4 (Stack<T>)\n"
+    std::cout << "\n--- Меню (ЛР 6, Вариант 1) ---\n"
+              << "1. Задания 1 и 2 (Фигуры)\n"
+              << "2. Задание 3 (maximum)\n"
+              << "3. Задание 4 (Stack)\n"
               << "4. Запустить всё\n"
               << "0. Выход\n";
 
-    int cmd = readInt("Выбор: ");
-    try {
-      if (cmd == 1) {
-        demoTask1And2();
-      } else if (cmd == 2) {
-        demoTask3();
-      } else if (cmd == 3) {
-        demoTask4();
-      } else if (cmd == 4) {
-        demoTask1And2();
-        demoTask3();
-        demoTask4();
-      } else if (cmd == 0) {
-        break;
-      } else {
-        std::cout << "Нет такого пункта.\n";
-      }
-    } catch (const std::exception& e) {
-      std::cout << "Ошибка: " << e.what() << "\n";
+    int cmd = ReadInt("Выбор: ");
+    if (cmd == 1) {
+      RunTask1And2();
+    } else if (cmd == 2) {
+      RunTask3();
+    } else if (cmd == 3) {
+      RunTask4();
+    } else if (cmd == 4) {
+      RunTask1And2();
+      RunTask3();
+      RunTask4();
+    } else if (cmd == 0) {
+      break;
+    } else {
+      std::cout << "Нет такого пункта.\n";
     }
   }
   return 0;

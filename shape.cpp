@@ -1,52 +1,45 @@
 #include "shape.h"
 
-#include <iomanip>
 #include <iostream>
-#include <stdexcept>
 
-Shape::Shape(const std::string& n) : name(n) {
-  if (name.empty()) {
-    throw std::invalid_argument("Название не может быть пустым");
+Shape::Shape(const std::string& name) : name_(name) {
+  if (name_.empty()) {
+    name_ = "Без названия";
   }
 }
 
 std::string Shape::getName() const {
-  return name;
+  return name_;
 }
 
 void Shape::printName() const {
-  std::cout << "Название: " << name;
+  std::cout << name_;
 }
 
 void processShapes(const std::vector<Shape*>& shapes) {
   if (shapes.empty()) {
-    std::cout << "Коллекция пуста. Сумма = 0.\n";
+    std::cout << "Список фигур пуст. Сумма = 0.\n";
     return;
   }
 
   double sum = 0.0;
-  Shape* maxShape = nullptr;
-  double maxVal = 0.0;
+  Shape* max_shape = shapes[0];
+  double max_val = shapes[0]->value();
 
   for (Shape* s : shapes) {
-    if (s == nullptr) {
-      continue;
-    }
     s->print();
-    double v = s->value();
-    sum += v;
-    if (maxShape == nullptr || v > maxVal) {
-      maxVal = v;
-      maxShape = s;
+    double area = s->value();
+    sum += area;
+
+    if (area > max_val) {
+      max_val = area;
+      max_shape = s;
     }
   }
 
   double avg = sum / shapes.size();
-  std::cout << std::fixed << std::setprecision(2);
   std::cout << "Сумма площадей: " << sum << " см^2\n";
   std::cout << "Средняя площадь: " << avg << " см^2\n";
-  if (maxShape != nullptr) {
-    std::cout << "Максимум у объекта: " << maxShape->getName()
-              << " (" << maxVal << " см^2)\n";
-  }
+  std::cout << "Самая большая фигура: " << max_shape->getName()
+            << " (" << max_val << " см^2)\n";
 }

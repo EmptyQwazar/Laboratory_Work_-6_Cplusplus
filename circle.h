@@ -1,5 +1,5 @@
-#ifndef CIRCLE_H
-#define CIRCLE_H
+#ifndef CIRCLE_H_
+#define CIRCLE_H_
 
 #include <string>
 
@@ -8,17 +8,17 @@
 /// <summary>Класс круга.</summary>
 class Circle : public Shape {
  private:
-  double r;
+  double r_;
 
  public:
   /// <summary>Конструктор круга.</summary>
-  Circle(const std::string& n, double radius);
+  Circle(const std::string& name, double r);
 
-  /// <summary>Вычисляет площадь круга: pi * r * r.</summary>
+  /// <summary>Считает площадь круга.</summary>
   double value() const override;
 
-  /// <summary>Выводит данные круга и его площадь.</summary>
+  /// <summary>Выводит данные круга.</summary>
   void print() const override;
 };
 
-#endif
+#endif  // CIRCLE_H_

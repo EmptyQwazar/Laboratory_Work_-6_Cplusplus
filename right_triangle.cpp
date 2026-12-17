@@ -1,24 +1,24 @@
 #include "right_triangle.h"
 
-#include <iomanip>
 #include <iostream>
-#include <stdexcept>
 
-RightTriangle::RightTriangle(const std::string& n, double legA, double legB)
-    : Shape(n), a(legA), b(legB) {
-  if (a <= 0 || b <= 0) {
-    throw std::invalid_argument("Катеты должны быть положительными числами");
+RightTriangle::RightTriangle(const std::string& name, double a, double b)
+    : Shape(name), a_(a), b_(b) {
+  if (a_ <= 0) {
+    a_ = 1.0;
+  }
+  if (b_ <= 0) {
+    b_ = 1.0;
   }
 }
 
 double RightTriangle::value() const {
-  return a * b / 2.0;
+  return a_ * b_ / 2.0;
 }
 
 void RightTriangle::print() const {
-  std::cout << "Прямоугольный треугольник | ";
+  std::cout << "Треугольник (";
   printName();
-  std::cout << " | a = " << a << ", b = " << b
-            << " | Площадь = " << std::fixed << std::setprecision(2) << value()
-            << " см^2\n";
+  std::cout << "): a = " << a_ << ", b = " << b_
+            << ", S = " << value() << " см^2\n";
 }

@@ -1,5 +1,5 @@
-#ifndef RIGHT_TRIANGLE_H
-#define RIGHT_TRIANGLE_H
+#ifndef RIGHT_TRIANGLE_H_
+#define RIGHT_TRIANGLE_H_
 
 #include <string>
 
@@ -8,18 +8,18 @@
 /// <summary>Класс прямоугольного треугольника.</summary>
 class RightTriangle : public Shape {
  private:
-  double a;
-  double b;
+  double a_;
+  double b_;
 
  public:
-  /// <summary>Конструктор прямоугольного треугольника.</summary>
-  RightTriangle(const std::string& n, double legA, double legB);
+  /// <summary>Конструктор треугольника.</summary>
+  RightTriangle(const std::string& name, double a, double b);
 
-  /// <summary>Вычисляет площадь прямоугольного треугольника: a * b / 2.</summary>
+  /// <summary>Считает площадь треугольника.</summary>
   double value() const override;
 
-  /// <summary>Выводит данные треугольника и его площадь.</summary>
+  /// <summary>Выводит данные треугольника.</summary>
   void print() const override;
 };
 
-#endif
+#endif  // RIGHT_TRIANGLE_H_
