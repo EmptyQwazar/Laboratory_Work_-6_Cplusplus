@@ -35,34 +35,54 @@ double ReadPositiveDouble(const std::string& text) {
   return x;
 }
 
-void RunTask1And2() {
+void RunTask1() {
+  std::cout << "\n=== Задание 1: отдельные фигуры ===\n";
+  Circle c("Круг 1", 2.0);
+  Rectangle r("Прямоугольник 1", 3.0, 4.0);
+  RightTriangle t("Треугольник 1", 3.0, 4.0);
+  c.print();
+  r.print();
+  t.print();
+
   std::cout << "\n=== Своя фигура ===\n"
-              << "1. Круг\n"
-              << "2. Прямоугольник\n"
-              << "3. Треугольник\n";
-    int type = ReadInt("Выберите фигуру (1-3): ");
-  
-    std::string name;
-    std::cout << "Название (латиницей): ";
-    std::cin >> name;
-  
-    if (type == 1) {
-      double rad = ReadPositiveDouble("Радиус: ");
-      Circle user_circle(name, rad);
-      user_circle.print();
-    } else if (type == 2) {
-      double a = ReadPositiveDouble("Сторона a: ");
-      double b = ReadPositiveDouble("Сторона b: ");
-      Rectangle user_rect(name, a, b);
-      user_rect.print();
-    } else if (type == 3) {
-      double a = ReadPositiveDouble("Катет a: ");
-      double b = ReadPositiveDouble("Катет b: ");
-      RightTriangle user_tri(name, a, b);
-      user_tri.print();
-    } else {
-      std::cout << "Неверный номер фигуры.\n";
-    }
+            << "1. Круг\n"
+            << "2. Прямоугольник\n"
+            << "3. Треугольник\n";
+  int type = ReadInt("Выберите фигуру (1-3): ");
+  while (type < 1 || type > 3) {
+    type = ReadInt("Введите число от 1 до 3: ");
+  }
+
+  std::string name;
+  std::cout << "Название (латиницей, без пробелов): ";
+  std::cin >> name;
+
+  if (type == 1) {
+    double rad = ReadPositiveDouble("Радиус: ");
+    Circle user_circle(name, rad);
+    user_circle.print();
+  } else if (type == 2) {
+    double a = ReadPositiveDouble("Сторона a: ");
+    double b = ReadPositiveDouble("Сторона b: ");
+    Rectangle user_rect(name, a, b);
+    user_rect.print();
+  } else {
+    double a = ReadPositiveDouble("Катет a: ");
+    double b = ReadPositiveDouble("Катет b: ");
+    RightTriangle user_tri(name, a, b);
+    user_tri.print();
+  }
+}
+
+void RunTask2() {
+  std::cout << "\n=== Задание 2: список из 6 фигур ===\n";
+  std::vector<Shape*> shapes = {
+      new Circle("Круг А", 5.0),
+      new Circle("Круг Б", 1.5),
+      new Rectangle("Прямоугольник А", 6.0, 2.0),
+      new Rectangle("Прямоугольник Б", 4.0, 4.0),
+      new RightTriangle("Треугольник А", 6.0, 5.0),
+      new RightTriangle("Треугольник Б", 8.0, 3.0),
   };
 
   processShapes(shapes);
@@ -74,14 +94,6 @@ void RunTask1And2() {
 
   std::cout << "\n=== Проверка пустого списка ===\n";
   processShapes(shapes);
-
-  std::cout << "\n=== Свой круг ===\n";
-  std::string name;
-  std::cout << "Название круга: ";
-  std::cin >> name;
-  double rad = ReadPositiveDouble("Радиус: ");
-  Circle user_circle(name, rad);
-  user_circle.print();
 }
 
 void RunTask3() {
@@ -162,21 +174,25 @@ int main() {
 
   while (true) {
     std::cout << "\n--- Меню (ЛР 6, Вариант 1) ---\n"
-              << "1. Задания 1 и 2 (Фигуры)\n"
-              << "2. Задание 3 (maximum)\n"
-              << "3. Задание 4 (Stack)\n"
-              << "4. Запустить всё\n"
+              << "1. Задание 1 (Отдельные фигуры)\n"
+              << "2. Задание 2 (Список из 6 фигур)\n"
+              << "3. Задание 3 (maximum)\n"
+              << "4. Задание 4 (Stack)\n"
+              << "5. Запустить всё\n"
               << "0. Выход\n";
 
     int cmd = ReadInt("Выбор: ");
     if (cmd == 1) {
-      RunTask1And2();
+      RunTask1();
     } else if (cmd == 2) {
-      RunTask3();
+      RunTask2();
     } else if (cmd == 3) {
-      RunTask4();
+      RunTask3();
     } else if (cmd == 4) {
-      RunTask1And2();
+      RunTask4();
+    } else if (cmd == 5) {
+      RunTask1();
+      RunTask2();
       RunTask3();
       RunTask4();
     } else if (cmd == 0) {
