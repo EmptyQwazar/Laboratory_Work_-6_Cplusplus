@@ -7,9 +7,6 @@
 
 /// <summary>Класс круга.</summary>
 class Circle : public Shape {
- private:
-  double r_;
-
  public:
   /// <summary>Конструктор круга.</summary>
   Circle(const std::string& name, double r);
@@ -19,6 +16,10 @@ class Circle : public Shape {
 
   /// <summary>Выводит данные круга.</summary>
   void print() const override;
+
+ private:
+	double r_;
+
 };
 
 #endif  // CIRCLE_H_
