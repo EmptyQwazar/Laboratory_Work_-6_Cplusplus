@@ -36,22 +36,33 @@ double ReadPositiveDouble(const std::string& text) {
 }
 
 void RunTask1And2() {
-  std::cout << "\n=== Задание 1: отдельные фигуры ===\n";
-  Circle c("Круг 1", 2.0);
-  Rectangle r("Прямоугольник 1", 3.0, 4.0);
-  RightTriangle t("Треугольник 1", 3.0, 4.0);
-  c.print();
-  r.print();
-  t.print();
-
-  std::cout << "\n=== Задание 2: список из 6 фигур ===\n";
-  std::vector<Shape*> shapes = {
-      new Circle("Круг А", 5.0),
-      new Circle("Круг Б", 1.5),
-      new Rectangle("Прямоугольник А", 6.0, 2.0),
-      new Rectangle("Прямоугольник Б", 4.0, 4.0),
-      new RightTriangle("Треугольник А", 6.0, 5.0),
-      new RightTriangle("Треугольник Б", 8.0, 3.0),
+  std::cout << "\n=== Своя фигура ===\n"
+              << "1. Круг\n"
+              << "2. Прямоугольник\n"
+              << "3. Треугольник\n";
+    int type = ReadInt("Выберите фигуру (1-3): ");
+  
+    std::string name;
+    std::cout << "Название (латиницей): ";
+    std::cin >> name;
+  
+    if (type == 1) {
+      double rad = ReadPositiveDouble("Радиус: ");
+      Circle user_circle(name, rad);
+      user_circle.print();
+    } else if (type == 2) {
+      double a = ReadPositiveDouble("Сторона a: ");
+      double b = ReadPositiveDouble("Сторона b: ");
+      Rectangle user_rect(name, a, b);
+      user_rect.print();
+    } else if (type == 3) {
+      double a = ReadPositiveDouble("Катет a: ");
+      double b = ReadPositiveDouble("Катет b: ");
+      RightTriangle user_tri(name, a, b);
+      user_tri.print();
+    } else {
+      std::cout << "Неверный номер фигуры.\n";
+    }
   };
 
   processShapes(shapes);
