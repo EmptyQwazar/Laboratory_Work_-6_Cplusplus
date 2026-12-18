@@ -23,7 +23,8 @@
 
 ### Тестирование
 
-> [Вставить скриншот 2 — вывод Задания 1 (3 отдельные фигуры)]
+> <img width="481" height="84" alt="image" src="https://github.com/user-attachments/assets/33a29b0e-aa8c-4864-bfbf-3488bd28a17e" />
+
 
 # Задание 2
 
@@ -51,11 +52,10 @@
 
 ### Тестирование
 
-> [Вставить скриншот 1 — главное меню и проверка неверного ввода]
+<img width="262" height="157" alt="image" src="https://github.com/user-attachments/assets/3ac2cd61-da5a-4e52-a7e4-00c3ad3dc185" />
 >
-> [Вставить скриншот 2 — список из 6 фигур, сумма, среднее, максимум и проверка пустого списка]
+<img width="491" height="209" alt="image" src="https://github.com/user-attachments/assets/0478fb34-a4a3-482a-b2c8-745926f3d615" />
 >
-> [Вставить скриншот 3 — ввод «Свой круг» с проверкой ошибочных данных]
 
 # Задание 3
 
@@ -74,7 +74,7 @@
 
 ### Тестирование
 
-> [Вставить скриншот 4 — вывод Задания 3 (`maximum<T>`)]
+<img width="256" height="100" alt="image" src="https://github.com/user-attachments/assets/386e0adb-e473-4ffb-9168-79fc0f3d55e8" />
 
 # Задание 4
 
@@ -94,4 +94,5 @@
 
 ### Тестирование
 
-> [Вставить скриншот 5 — вывод Задания 4 (`Stack<T>` и `Record`)]
+<img width="542" height="164" alt="image" src="https://github.com/user-attachments/assets/1da885f7-7d39-4297-8632-4aeb0fac8ce8" />
+
