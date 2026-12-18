@@ -7,10 +7,6 @@
 
 /// <summary>Класс прямоугольника.</summary>
 class Rectangle : public Shape {
- private:
-  double a_;
-  double b_;
-
  public:
   /// <summary>Конструктор прямоугольника.</summary>
   Rectangle(const std::string& name, double a, double b);
@@ -20,6 +16,11 @@ class Rectangle : public Shape {
 
   /// <summary>Выводит данные прямоугольника.</summary>
   void print() const override;
+
+ private:
+	double a_;
+	double b_;
+
 };
 
 #endif  // RECTANGLE_H_
