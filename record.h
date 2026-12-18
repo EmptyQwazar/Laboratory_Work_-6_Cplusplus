@@ -6,10 +6,6 @@
 
 /// <summary>Класс записи (id и имя). Сравнение идёт по id.</summary>
 class Record {
- private:
-  int id_;
-  std::string name_;
-
  public:
   /// <summary>Конструктор записи.</summary>
   Record(int id = 0, const std::string& name = "");
@@ -28,9 +24,15 @@ class Record {
 
   /// <summary>Сравнение «больше» по id.</summary>
   bool operator>(const Record& other) const;
+
+ private:
+	int id_;
+	std::string name_;
+
 };
 
 /// <summary>Вывод записи в консоль.</summary>
 std::ostream& operator<<(std::ostream& os, const Record& r);
 
 #endif  // RECORD_H_
+
