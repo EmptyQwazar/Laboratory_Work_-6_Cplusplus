@@ -8,9 +8,6 @@
 /// <summary>Шаблонный стек (последним вошёл — первым вышел).</summary>
 template <typename T>
 class Stack {
- private:
-  std::vector<T> data_;
-
  public:
   /// <summary>Конструктор по умолчанию.</summary>
   Stack() = default;
@@ -53,6 +50,10 @@ class Stack {
     }
     std::cout << "\n";
   }
+
+ private:
+    std::vector<T> data_;
 };
 
 #endif  // STACK_H_
+
